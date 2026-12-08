@@ -77,10 +77,9 @@ h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500}
 .letter-card:after{content:"✦";position:absolute;right:24px;top:20px;color:#d4a9bd;font-size:22px}
 .letter-top{text-align:center;color:#a47b91;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase}
 .letter-card h2{text-align:center;color:#86677c;font-size:clamp(2.4rem,6vw,3.7rem);margin:12px 0 18px}
-.letter-copy{font-size:.95rem;line-height:2;white-space:pre-line;max-height:36vh;overflow-y:auto;padding:0 7px 0 0;scrollbar-color:#c9a8b9 transparent;scrollbar-width:thin}
-.letter-copy p {
-  margin: 0 0 8px;
-}
+.letter-copy{font-size:.95rem;line-height:1.75;white-space:pre-line;max-height:36vh;overflow-y:auto;padding:0 7px 0 0;scrollbar-color:#c9a8b9 transparent;scrollbar-width:thin}
+.letter-copy p{margin:0 0 8px}
+.letter-copy p:last-child{margin-bottom:0}
 .signature{font-family:'Parisienne',cursive;font-size:2rem;color:#a47791;text-align:right;margin:20px 5px 0}
 .final-line{text-align:center;margin-top:25px;color:#e8d9ef;font-family:'Cormorant Garamond',serif;font-size:1.7rem}
 .music-toggle{position:fixed;z-index:10;right:18px;top:18px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff14;color:#fff;backdrop-filter:blur(10px);cursor:pointer;font-size:18px}
@@ -94,7 +93,8 @@ h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500}
  .moon{width:53px;height:53px;right:9%;top:8%}
  #cakeCanvas{height:350px;margin:0 auto}
  .letter-card{padding:28px 23px}
- .letter-copy{font-size:.9rem;max-height:42vh}
+ .letter-copy{font-size:.9rem;line-height:1.7;max-height:42vh}
+ .letter-copy p{margin-bottom:7px}
  .envelope-wrap{transform:scale(.9);margin:25px auto}
  .envelope-wrap.open{transform:scale(.9)}
 }
@@ -144,7 +144,7 @@ h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500}
    <div class="letter-top">A birthday note</div>
    <h2>My Dearest, Mami Athana.</h2>
    <div class="letter-copy" id="letterCopy">
-    <p>Happy birthday!</p>
+    <p>Happy belated birthday!</p>
     <p>I hope you have a really good day, get to eat something nice, and spend time with people who make you happy.</p>
     <p>I hope this year brings you good things, new experiences, and plenty of moments worth remembering. You deserve that.</p>
     <p>Keep being yourself, and don't forget to take care of yourself too. I'm rooting for you, always.</p>
@@ -383,6 +383,17 @@ canvas.addEventListener('pointermove',pointerMove);
 canvas.addEventListener('pointerup',pointerUp);
 canvas.addEventListener('pointercancel',()=>{dragging=false;pointerStart=null});
 initCake();
+
+function relight(){
+ candleLit=true;
+ flames.forEach(f=>{
+  f.flame.visible=true;
+  f.flameTip.visible=true;
+  f.light.intensity=1.3;
+ });
+ $('#wishMessage').textContent='Hope you get everything you wish for.';
+ $('#toLetter').classList.remove('show');
+}
 
 function toggleCandles(){
  candleLit=!candleLit;
